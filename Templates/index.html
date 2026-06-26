@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>-:Synomyms & Antonyms Finder</h2>
+    <form method="POST">
+        <input type="text" name="word" placeholder="Enter a word">
+        <button type="submit">Search</button>
+    </form>
+    {% if word %}
+        <h3>Word: {{ word }}</h3>
+        <h4>Synonyms:</h4>
+        <ul>
+            {% for synonym in synonyms %}
+                <li>{{ synonym }}</li>
+            {% endfor %}
+        </ul>
+        <h4>Antonyms:</h4>
+        <ul>
+            {% for antonym in antonyms %}
+                <li>{{ antonym }}</li>
+            {% endfor %}
+        </ul>
+        <h4>Definitions:</h4>
+        <ol>
+            {% for definition in definitions %}
+                <li>{{ definition }}</li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+
+</body>
+</html>
